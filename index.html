@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MarchéBénin – Prototype</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f5f7;--card:#fff;--tx:#16181d;--mut:#656b76;--br:#e4e6eb;--g:#0a7d4f;--y:#f5b800;--r:#d93025;--wb:#fff6cc;--wt:#4a3d00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121411;--card:#1c1f1b;--tx:#f1efe8;--mut:#a5a59c;--br:#2e322b;--wb:#3a3410;--wt:#f5e7a0}}
+:root[data-theme="dark"]{--bg:#121411;--card:#1c1f1b;--tx:#f1efe8;--mut:#a5a59c;--br:#2e322b;--wb:#3a3410;--wt:#f5e7a0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card);color:var(--tx);border-bottom:1px solid var(--br)}
+.logo{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;font-size:17px;white-space:nowrap}.logo i{font-style:normal;background:var(--g);color:#fff;width:32px;height:32px;border-radius:8px;display:grid;place-items:center}.logo span{display:none}@media (min-width:600px){.logo span{display:inline}}
+header input{flex:1;min-width:0;margin:0;border-radius:99px;background:var(--bg);padding:10px 16px}
+header button{border:0;border-radius:99px;padding:10px 18px;background:var(--g);color:#fff;font-weight:600;font-size:15px;cursor:pointer}
+main{max-width:640px;margin:0 auto;padding:12px 14px 96px}
+input,select,textarea{width:100%;padding:11px;margin:0 0 8px;border:1px solid var(--br);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
+.f{display:flex;gap:6px}.f select{min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--card);border:1px solid var(--br);border-radius:10px;overflow:hidden;cursor:pointer;transition:box-shadow .15s}.card:hover{box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.im{aspect-ratio:1/1;display:grid;place-items:center;position:relative;color:var(--g);background:color-mix(in srgb,var(--g) 12%,var(--card))}.im svg{width:40%;height:40%}.ab{position:absolute;top:8px;left:8px}
+.in{padding:8px 10px 10px}.pr{color:var(--g);font-weight:700}
+.big{aspect-ratio:4/3;display:grid;place-items:center;border:1px solid var(--br);border-radius:12px;color:var(--g);background:color-mix(in srgb,var(--g) 10%,var(--card))}.big svg{width:36%;height:36%}
+.tag{font-size:13px;padding:2px 8px;border-radius:99px;color:#fff}.n{background:var(--g)}.o{background:#5b6270}.v{background:#1a56b0}
+.btn{display:block;width:100%;padding:13px;margin:8px 0;border:0;border-radius:12px;background:var(--y);color:#1d1d1b;font-weight:600;font-size:16px;text-align:center;text-decoration:none;cursor:pointer}
+.wa{background:#25d366}.gr{background:var(--g);color:#fff}.rd{background:transparent;color:var(--r);border:1px solid var(--r)}
+.bk{background:none;border:0;color:var(--g);font-size:16px;padding:6px 0;cursor:pointer;text-align:left}
+.mut{color:var(--mut);font-size:14px}
+.warn{background:var(--wb);color:var(--wt);padding:10px;border-radius:10px;font-size:14px;margin:8px 0}
+#msgs{display:flex;flex-direction:column;gap:6px;margin:10px 0;min-height:120px}
+.m{max-width:82%;padding:8px 11px;border-radius:12px;background:var(--card);border:1px solid var(--br)}
+.m small{display:block;font-size:11px;color:var(--mut)}
+.m.me{align-self:flex-end;background:var(--g);color:#fff;border:0}.m.me small{color:#d5efe2}
+.send{display:flex;gap:6px}.send input{margin:0}.send .btn{width:auto;margin:0;padding:0 16px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:.2s;font-size:14px;z-index:20;text-align:center}
+#toast.on{opacity:1}
+.m audio{display:block;max-width:100%;height:40px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:12;display:flex;background:var(--card);border-top:1px solid var(--br);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:8px 0 6px;font-size:12px;position:relative;cursor:pointer}
+nav button b{display:block;font-size:22px;font-weight:400}nav button.on{color:var(--g);font-weight:700}
+.dot{position:absolute;top:2px;left:calc(50% + 6px);background:var(--r);color:#fff;border-radius:99px;font-size:11px;min-width:18px;padding:1px 5px;font-weight:700;text-align:center}
+.row{display:flex;gap:10px;align-items:center;padding:10px;background:var(--card);border:1px solid var(--br);border-radius:12px;margin-bottom:8px;cursor:pointer}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--g);background:color-mix(in srgb,var(--g) 12%,var(--card))}.av svg{width:22px;height:22px}.row .g{flex:1;min-width:0}.row .g small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ban{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--g);border-radius:12px;padding:10px;margin-bottom:10px;font-size:14px}.ban span{flex:1}.ban .btn{width:auto;margin:0;padding:8px 12px;font-size:14px}
+.on-l{color:var(--g);font-size:13px}
+.t2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;min-height:40px;margin:2px 0 4px}
+.hero{background:linear-gradient(120deg,var(--g),#0b5a3a);color:#fff;border-radius:14px;padding:20px;margin-bottom:12px}.hero h1{margin:0 0 4px;font-size:20px}.hero p{margin:0;opacity:.9;font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px}.chip{display:flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid var(--br);background:var(--card);color:var(--tx);border-radius:99px;padding:8px 14px;font-size:14px;cursor:pointer}.chip svg{width:16px;height:16px}.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+nav button b svg{width:24px;height:24px}
+.chip.wait{border-style:dashed}
+@media (min-width:900px){
+header{height:64px;padding:0 32px;font-size:18px}
+nav{top:calc(64px + env(safe-area-inset-top,0px));right:auto;width:220px;flex-direction:column;border-top:0;border-right:1px solid var(--br);padding:14px 10px}
+nav button{display:flex;align-items:center;gap:12px;flex:none;text-align:left;font-size:16px;padding:12px 14px;border-radius:10px}
+nav button b{display:inline;font-size:20px}nav button.on{background:var(--bg)}
+.dot{position:static;margin-left:auto}
+main{max-width:1180px;margin:0 0 0 220px;padding:24px 32px 40px}
+.grid{grid-template-columns:repeat(4,1fr);gap:16px}
+.f,.ban,.row,.warn,.send{max-width:680px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.big{aspect-ratio:1/1}
+#msgs{min-height:340px;max-height:52vh;overflow-y:auto}
+}
+</style></head><body>
+<header><div class="logo" onclick="S.q='';$('hq').value='';go('home')"><i>M</i><span>MarchéBénin</span></div><input id="hq" placeholder="Rechercher un article, une ville…" oninput="S.q=this.value;S.v=='home'?list():go('home')"><button onclick="go('new')">Vendre</button></header>
+<main id="app"></main><div id="toast"></div><nav id="bar"></nav>
+<script>
+const CATS=["Vêtements","Chaussures","Électronique","Maison","Beauté"],SUB={"Électronique":["Téléphones","Ordinateurs","Autres"]},VIL=["Cotonou","Porto-Novo","Parakou","Abomey-Calavi"];
+const DEMO=[
+{id:1,t:"Robe wax taille M",p:8000,c:"Vêtements",e:"Neuf",v:"Cotonou",s:"Aïcha",ok:1,i:"👗",d:"Tissu wax, jamais portée."},
+{id:2,t:"Jean homme taille 42",p:3500,c:"Vêtements",e:"Occasion",v:"Porto-Novo",s:"Koffi",ok:0,i:"👖",d:"Bon état, quelques lavages."},
+{id:3,t:"Baskets blanches pointure 40",p:12000,c:"Chaussures",e:"Neuf",v:"Parakou",s:"Fatou",ok:1,i:"👟",d:"Dans leur boîte."},
+{id:4,t:"Téléphone Android 64 Go",p:45000,c:"Électronique",u:"Téléphones",e:"Occasion",v:"Cotonou",s:"Raoul",ok:1,i:"📱",d:"Écran intact, batterie correcte."},
+{id:5,t:"Ensemble de casseroles",p:15000,c:"Maison",e:"Neuf",v:"Abomey-Calavi",s:"Mariam",ok:0,i:"🍳",d:"Set de 5 pièces."},
+{id:6,t:"Sac à main en cuir",p:9000,c:"Vêtements",e:"Occasion",v:"Cotonou",s:"Aïcha",ok:1,i:"👜",d:"Cuir souple, très bon état."},
+{id:7,t:"Ordinateur portable 15 pouces",p:120000,c:"Électronique",u:"Ordinateurs",e:"Occasion",v:"Cotonou",s:"Raoul",ok:1,i:"💻",d:"8 Go de RAM, SSD 256 Go."},
+{id:8,t:"Écouteurs sans fil",p:6000,c:"Électronique",u:"Autres",e:"Neuf",v:"Parakou",s:"Fatou",ok:1,i:"🎧",d:"Boîte d’origine, jamais utilisés."}];
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return 1}catch(e){return 0}};
+let mine=ld("mb_ads",[]),chats=ld("mb_chat",{}),reps=ld("mb_rep",[]),seen=ld("mb_seen",{}),cx=ld("mb_cx",{niches:[],villes:[]}),inst=null,S={v:"home",q:"",c:"",u:"",e:"",l:"",id:0};
+cx.niches.forEach(z=>{(SUB[z.p]=SUB[z.p]||[]).push(z.n)});cx.villes.forEach(z=>VIL.push(z.n));
+const all=()=>mine.concat(DEMO),$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fp=n=>Number(n).toLocaleString("fr-FR")+" FCFA";
+const opts=(a,ph)=>`<option value="">${ph}</option>`+a.map(x=>`<option>${x}</option>`).join("");
+const unr=id=>(chats[id]||[]).filter(z=>z.w=="s"&&z.t>(seen[id]||"")).length,tot=()=>Object.keys(chats).reduce((n,k)=>n+unr(k),0);
+function mark(id){seen[id]=new Date().toISOString();sv("mb_seen",seen);bar()}
+function bar(){const n=tot(),T=[["home","M3 11l9-8 9 8M5 10v10h14V10","Accueil"],["msgs","M4 5h16v11H9l-5 4z","Messages"],["new","M12 5v14M5 12h14","Vendre"],["me","M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0","Profil"]];$("bar").innerHTML=T.map(([v,i,l])=>`<button class="${S.v==v||(v=="msgs"&&S.v=="chat")?"on":""}" onclick="go('${v}')"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${i}"/></svg></b>${l}${v=="msgs"&&n?`<span class="dot">${n}</span>`:""}</button>`).join("");document.title=(n?"("+n+") ":"")+"MarchéBénin"}
+function notif(t){try{if(window.Notification&&Notification.permission=="granted"&&document.hidden)new Notification("MarchéBénin",{body:t})}catch(e){}}
+const notifBtn=()=>window.Notification&&Notification.permission=="default"?`<div class="ban">🔔 <span>Soyez prévenu dès qu’on vous répond.</span><button class="btn" onclick="askN()">Activer</button></div>`:"";
+function askN(){try{Notification.requestPermission().then(()=>render())}catch(e){toast("Notifications indisponibles ici.")}}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();inst=e;if(S.v=="home")render()});
+const ban=()=>ld("mb_ban",0)?"":`<div class="ban">📲 <span>${inst?"Installez l’application sur votre écran d’accueil.":"Pour installer : menu du navigateur → « Ajouter à l’écran d’accueil »."}</span>${inst?`<button class="btn" onclick="inst.prompt()">Installer</button>`:""}<button class="bk" onclick="sv('mb_ban',1);render()">✕</button></div>`;
+const IC={"Vêtements":"M8 3l-5 3 2 4 2-1v11h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z","Chaussures":"M3 16l5-4 3 2 4-3 5 4v3H3zM3 19h18","Électronique":"M3 5h18v11H3zM8 21h8M12 16v5","Maison":"M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6","Beauté":"M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"};
+const ic=c=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[c]||"M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10"}"/></svg>`;
+function toast(m){const t=$("toast");t.textContent=m;t.className="on";setTimeout(()=>t.className="",2400)}
+function go(v,id){S.v=v;if(id)S.id=id;if(v=="chat")mark(S.id);render();bar();scrollTo(0,0)}
+function list(){const q=S.q.toLowerCase(),r=all().filter(x=>(!q||x.t.toLowerCase().includes(q))&&(!S.c||x.c==S.c)&&(!S.u||x.u==S.u)&&(!S.e||x.e==S.e)&&(!S.l||x.v==S.l));
+$("list").innerHTML=r.length?r.map(x=>`<div class="card" onclick="go('ad',${x.id})"><div class="im">${ic(x.c)}<span class="tag ${x.e=="Neuf"?"n":"o"} ab">${x.e}</span></div><div class="in"><div class="pr">${fp(x.p)}</div><div class="t2">${esc(x.t)}</div><small class="mut">${x.ok?"✔ ":""}${esc(x.v)}</small></div></div>`).join(""):`<p class="mut">Aucune annonce trouvée.</p>`}
+function msgs(){const m=chats[S.id]||[];$("msgs").innerHTML=m.length?m.map((z,j)=>`<div class="m ${z.w}">${z.a?`<audio controls src="${z.a}"></audio>`:esc(z.x)}<small>${new Date(z.t).toLocaleString("fr-FR")}${z.w=="me"?(m.slice(j+1).some(y=>y.w=="s")?" · ✓✓ Vu":" · ✓ Envoyé"):""}</small></div>`).join(""):`<p class="mut">Aucun message pour l’instant.</p>`}
+function add(w,x,id=S.id,a){(chats[id]=chats[id]||[]).push({w,x,a,t:new Date().toISOString()});if(!sv("mb_chat",chats)){chats[id].pop();toast("Mémoire pleine : message non enregistré.")}if(S.v=="chat"&&S.id==id){if(w=="s")mark(id);msgs()}else if(w=="s"){notif("Nouveau message de "+((all().find(y=>y.id==id)||{}).s||"un vendeur"));toast("💬 Nouveau message")}bar()}
+function send(){const i=$("m"),v=i.value.trim();if(!v)return;add("me",v);i.value="";const id=S.id;setTimeout(()=>add("s","Bonjour ! Oui, l’article est encore disponible. (réponse automatique de démonstration)",id),1200)}
+let rc=null,ch=[],tm=0,ti=null;const MAX=300;
+async function mic(){if(rc){rc.stop();return}
+try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),id=S.id;ch=[];tm=0;rc=new MediaRecorder(st,{audioBitsPerSecond:24000});
+rc.ondataavailable=e=>ch.push(e.data);
+rc.onstop=()=>{clearInterval(ti);st.getTracks().forEach(t=>t.stop());const bl=new Blob(ch,{type:rc.mimeType});rc=null;if(S.v=="chat"){$("rt").textContent="";$("mic").textContent="🎤"}const f=new FileReader();f.onload=()=>add("me","",id,f.result);f.readAsDataURL(bl)};
+rc.start();$("mic").textContent="⏹";
+ti=setInterval(()=>{tm++;if(S.v=="chat")$("rt").textContent="🔴 "+Math.floor(tm/60)+":"+String(tm%60).padStart(2,"0")+" / 5:00 · appuyez sur ⏹ pour envoyer";if(tm>=MAX&&rc&&rc.state=="recording")rc.stop()},1000)}
+catch(e){rc=null;toast("Micro indisponible ici. Il fonctionnera sur le vrai site.")}}
+function rep(id){reps.push({ad:id,chat:chats[id]||[],t:new Date().toISOString()});sv("mb_rep",reps);toast("Signalement enregistré. Merci !")}
+const nz=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"").replace(/s$/,""),cap=s=>s.charAt(0).toUpperCase()+s.slice(1),isw=n=>cx.niches.some(z=>z.n==n&&!z.ok);
+function addV(n){if(!n)return"";const d=VIL.find(v=>nz(v)==nz(n));if(d)return d;n=cap(n);VIL.push(n);cx.villes.push({n,ok:0});sv("mb_cx",cx);return n}
+function addU(c,n){if(!n)return"";const a=(SUB[c]=SUB[c]||[]),d=a.find(v=>nz(v)==nz(n));if(d)return d;n=cap(n);a.push(n);cx.niches.push({n,p:c,ok:0});sv("mb_cx",cx);return n}
+const adm=()=>{const w=[...cx.niches.filter(z=>!z.ok).map(z=>["niches",z,"Niche : "+z.n+" ("+z.p+")"]),...cx.villes.filter(z=>!z.ok).map(z=>["villes",z,"Ville : "+z.n])];return w.length?`<h3>À valider (mode admin, démo)</h3>`+w.map(([k,z,t])=>`<div class="row"><div class="g"><b>${esc(t)}</b></div><button class="btn gr" style="width:auto;margin:0;padding:8px 14px" onclick="okx('${k}',${cx[k].indexOf(z)})">Valider</button></div>`).join(""):""};
+function okx(k,i){cx[k][i].ok=1;sv("mb_cx",cx);toast("Validé : visible pour tous.");render()}
+function sub(){const c=$("nc").value,s=$("nu");s.style.display=c?"":"none";s.innerHTML=c?opts(SUB[c]||[],"Sous-catégorie")+`<option value="__nn">+ Autre : créer ma niche…</option>`:"";tg()}
+function tg(){$("nn").style.display=$("nu").value=="__nn"?"":"none";$("nv").style.display=$("nl").value=="__nv"?"":"none"}
+function pub(){const g=k=>$(k).value.trim(),t=g("nt"),p=g("np"),c=g("nc"),e=g("ne"),l=g("nl")=="__nv"?g("nv"):g("nl"),u=g("nu")=="__nn"?g("nn"):g("nu");
+if(!t||!p||!c||!e||!l||(SUB[c]&&!u)||(g("nu")=="__nn"&&!u)){toast("Remplissez tous les champs, y compris l’état.");return}
+const L=addV(l),U=addU(c,u);mine.unshift({id:Date.now(),t,p:+p,c,u:U,e,v:L,s:"Vous",ok:0,i:"📦",d:g("nd")||"Pas de description."});sv("mb_ads",mine);toast("Annonce publiée !");go("home")}
+function render(){const a=$("app"),x=all().find(y=>y.id==S.id);
+if(S.v=="home"){a.innerHTML=`${ban()}<div class="hero"><h1>Achetez et vendez en confiance au Bénin</h1><p>Neuf et occasion · chat protégé · vendeurs vérifiés</p></div><div class="chips">${["Tout",...CATS].map(k=>`<button class="chip ${(S.c||"Tout")==k?"on":""}" onclick="S.c='${k=="Tout"?"":k}';S.u='';render()">${k=="Tout"?"":ic(k)}${k}</button>`).join("")}</div>${SUB[S.c]?`<div class="chips">${SUB[S.c].map(u=>`<button class="chip ${S.u==u?"on":""} ${isw(u)?"wait":""}" onclick="S.u=S.u=='${u}'?'':'${u}';render()">${u}</button>`).join("")}</div>`:""}<div class="f"><select id="c" onchange="S.c=this.value;S.u='';render()">${opts(CATS,"Catégorie")}</select><select id="e" onchange="S.e=this.value;list()">${opts(["Neuf","Occasion"],"Neuf / Occasion")}</select><select id="l" onchange="S.l=this.value;list()">${opts(VIL,"Ville")}</select></div><div id="list" class="grid"></div>`;$("c").value=S.c;$("e").value=S.e;$("l").value=S.l;list()}
+else if(S.v=="ad"&&x){a.innerHTML=`<button class="bk" onclick="go('home')">← Retour</button><div class="two"><div class="big">${ic(x.c)}</div><div><h2>${esc(x.t)}</h2><div class="pr">${fp(x.p)}</div><p><span class="tag ${x.e=="Neuf"?"n":"o"}">${x.e}</span> ${x.ok?`<span class="tag v">✔ Vendeur vérifié</span>`:""} <span class="mut">${esc(x.v)} · ${esc(x.s)}${x.u?" · "+x.u:""}</span></p><p class="mut">${x.s=="Vous"?"Nouveau vendeur":`⭐ ${(4+(x.id*7%10)/10).toFixed(1)} · ${10+x.id*3} avis · répond en général en moins d’1 h (démo)`}</p><p>${esc(x.d)}</p><button class="btn gr" onclick="go('chat')">Contacter le vendeur</button><p class="mut" style="margin:0;text-align:center">Chat protégé : vos messages servent de preuve.</p><button class="btn rd" onclick="rep(${x.id})">Signaler cette annonce</button><p class="mut">Conseil : rencontrez-vous dans un lieu public et ne payez jamais d’avance à un inconnu.</p></div></div>`}
+else if(S.v=="chat"&&x){a.innerHTML=`<button class="bk" onclick="go('ad',${x.id})">← ${esc(x.t)}</button><div><b>${esc(x.s)}</b> <span class="on-l">● En ligne</span></div><div class="warn">Restez sur ce chat : vos messages sont datés, conservés et ne peuvent pas être supprimés. Ils servent de preuve en cas d’arnaque.</div><div id="msgs"></div><div class="send"><button class="btn" id="mic" onclick="mic()">🎤</button><input id="m" placeholder="Votre message…"><button class="btn gr" onclick="send()">Envoyer</button></div><div id="rt" class="mut"></div><button class="btn rd" onclick="rep(${x.id})">Signaler cette conversation</button><p class="mut">Prototype : les messages restent dans votre navigateur et le vendeur répond automatiquement. Vocaux limités à 5 minutes ; ici la mémoire du navigateur ne garde que quelques vocaux.</p>`;msgs()}
+else if(S.v=="msgs"){const k=Object.keys(chats).filter(i=>chats[i].length&&all().find(y=>y.id==i)).sort((p,q)=>chats[q].slice(-1)[0].t.localeCompare(chats[p].slice(-1)[0].t));a.innerHTML=`<h2>Messages</h2>${notifBtn()}`+(k.length?k.map(i=>{const y=all().find(w=>w.id==i),z=chats[i].slice(-1)[0],n=unr(i);return `<div class="row" onclick="go('chat',${i})"><div class="av">${ic(y.c)}</div><div class="g"><b>${esc(y.s)} · ${esc(y.t)}</b><small class="mut">${z.a?"🎤 Message vocal":esc(z.x)}</small></div>${n?`<span class="dot" style="position:static">${n}</span>`:""}</div>`}).join(""):`<p class="mut">Aucune conversation. Ouvrez une annonce pour contacter un vendeur.</p>`)}
+else if(S.v=="me"){const m=mine.length;a.innerHTML=`<div class="big" style="aspect-ratio:3/1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg></div><h2>Mon profil</h2><p><span class="tag o">Non vérifié</span> <span class="mut">Nouveau vendeur</span></p><button class="btn gr" onclick="toast('Demande de vérification envoyée (démo).')">Demander la vérification</button><p class="mut">Le badge ✔ rassure les acheteurs : pièce d’identité vérifiée à la main.</p><h3>Mes annonces (${m})</h3>`+(m?mine.map(x=>`<div class="row" onclick="go('ad',${x.id})"><div class="av">${ic(x.c)}</div><div class="g"><b>${esc(x.t)}</b><small class="mut">${fp(x.p)}</small></div></div>`).join(""):`<p class="mut">Aucune annonce pour l’instant.</p>`)+adm()+notifBtn()}
+else if(S.v=="new"){a.innerHTML=`<button class="bk" onclick="go('home')">← Retour</button><h2>Publier une annonce</h2><input id="nt" placeholder="Titre"><input id="np" type="number" inputmode="numeric" placeholder="Prix en FCFA"><select id="nc" onchange="sub()">${opts(CATS,"Catégorie")}</select><select id="nu" style="display:none" onchange="tg()"></select><input id="nn" style="display:none" placeholder="Nom de votre niche (ex. Mini ventilateurs)"><select id="ne">${opts(["Neuf","Occasion"],"État (obligatoire)")}</select><select id="nl" onchange="tg()">${opts(VIL,"Ville")}<option value="__nv">+ Ma ville n’est pas dans la liste…</option></select><input id="nv" style="display:none" placeholder="Nom de votre ville"><textarea id="nd" rows="3" placeholder="Description"></textarea><button class="btn gr" onclick="pub()">Publier</button><p class="mut">Prototype : les photos seront ajoutées dans la vraie version.</p>`}}
+render();bar();
+</script></body></html>
